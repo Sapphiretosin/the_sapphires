@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sapphires Laundry</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #0f52ba, #1e90ff, #87cefa);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      background: rgba(0,0,50,0.6);
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 40px 20px;
+    }
+    .services, .pricing, .testimonials, .reviews {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 20px auto;
+      border-radius: 15px;
+      max-width: 800px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+    .pricing .plan {
+      margin: 15px 0;
+      padding: 15px;
+      border: 2px solid #ffd700;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.3);
+    }
+    .plan button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd700;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .plan button:hover {
+      background: #ffec8b;
+    }
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .testimonial, .review {
+      margin: 15px auto;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      max-width: 600px;
+    }
+    .stars {
+      font-size: 20px;
+      color: gold;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+    form input, form textarea {
+      width: 80%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    form button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd700;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #ffec8b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ The Sapphires ✨</h1>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="services" class="services">
+    <h2>🧺 Our Services</h2>
+    <p><strong>Washing:</strong> Professional washing with fabric-friendly detergents.</p>
+    <p><strong>Ironing:</strong> Neat and crisp ironing to refresh your clothes.</p>
+    <p><strong>Pickup & Delivery:</strong> Convenient doorstep pickup and delivery.</p>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <h2>💵 Pricing (USD)</h2>
+    <div class="plan">
+      <h3>Basic Wash</h3>
+      <p>$5 per load</p>
+      <button onclick="orderService('Basic Wash')">Order This</button>
+    </div>
+    <div class="plan">
+      <h3>Wash & Iron</h3>
+      <p>$8 per load</p>
+      <button onclick="orderService('Wash & Iron')">Order This</button>
+    </div>
+    <div class="plan">
+      <h3>Premium (Wash, Iron & Delivery)</h3>
+      <p>$12 per load</p>
+      <button onclick="orderService('Premium')">Order This</button>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <h2>💬 Testimonials</h2>
+    <div class="testimonial">“The Sapphires is a lifesaver! Clothes always come fresh.” – Grace T.</div>
+    <div class="testimonial">“Pickup & delivery is super convenient. Highly recommended!” – Daniel K.</div>
+    <div class="testimonial">“Affordable prices and top-notch quality. I’m a loyal customer now.” – Mary A.</div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <h2>⭐ Ratings & Reviews</h2>
+    <div id="reviewsList"></div>
+    <form id="reviewForm" onsubmit="addReview(event)">
+      <input type="text" id="reviewName" placeholder="Your Name" required>
+      <div id="starRating">
+        <span onclick="setRating(1)">☆</span>
+        <span onclick="setRating(2)">☆</span>
+        <span onclick="setRating(3)">☆</span>
+        <span onclick="setRating(4)">☆</span>
+        <span onclick="setRating(5)">☆</span>
+      </div>
+      <input type="hidden" id="ratingValue" value="0">
+      <textarea id="reviewText" rows="4" placeholder="Write your review..." required></textarea>
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>📍 Our Location</h2>
+    <p>No 11, Ilokun Estate, Ado Metropolis, Ekiti, Nigeria</p>
+    <p>☎️ Call Us: +2348101099961</p>
+  </section>
+
+  <a href="https://wa.me/2348101099961?text=Hi%20The%20Sapphires%20👕✨,%20I’d%20like%20to%20order%20laundry%20service." class="floating-btn">💬 Order Now</a>
+
+  <script>
+    const scriptURL = "YOUR_GOOGLE_SCRIPT_URL"; // Replace with your Google Script URL
+    let currentRating = 0;
+
+    function setRating(rating) {
+      currentRating = rating;
+      document.getElementById("ratingValue").value = rating;
+      let stars = document.querySelectorAll("#starRating span");
+      stars.forEach((star, index) => {
+        star.textContent = index < rating ? "⭐" : "☆";
+      });
+    }
+
+    async function addReview(event) {
+      event.preventDefault();
+      let name = document.getElementById("reviewName").value;
+      let rating = document.getElementById("ratingValue").value;
+      let text = document.getElementById("reviewText").value;
+      if (!rating) { alert("Please select a rating ⭐"); return; }
+      let review = { name, rating, review: text };
+
+      await fetch(scriptURL, { method: "POST", body: JSON.stringify(review) });
+
+      let reviewDiv = document.createElement("div");
+      reviewDiv.classList.add("review");
+      reviewDiv.innerHTML = `<div class="stars">${"⭐".repeat(rating)}</div>
+                             <p>“${text}”</p>
+                             <h4>– ${name}</h4>`;
+      document.getElementById("reviewsList").appendChild(reviewDiv);
+      document.getElementById("reviewForm").reset();
+      setRating(0);
+    }
+
+    async function loadReviews() {
+      let res = await fetch(scriptURL);
+      let reviews = await res.json();
+      let container = document.getElementById("reviewsList");
+      container.innerHTML = "";
+      reviews.forEach(r => {
+        let reviewDiv = document.createElement("div");
+        reviewDiv.classList.add("review");
+        reviewDiv.innerHTML = `<div class="stars">${"⭐".repeat(r.rating)}</div>
+                               <p>“${r.review}”</p>
+                               <h4>– ${r.name}</h4>`;
+        container.appendChild(reviewDiv);
+      });
+    }
+    window.onload = loadReviews;
+
+    function orderService(service) {
+      let url = `https://wa.me/2348101099961?text=Hi%20The%20Sapphires%20👕✨,%20I’d%20like%20to%20order%20the%20${encodeURIComponent(service)}%20service.`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
